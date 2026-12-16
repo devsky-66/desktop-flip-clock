@@ -1,0 +1,27 @@
+-nologo
+-nostdlib+
+-target:winexe
+-platform:anycpu
+-optimize+
+-codepage:65001
+-out:"E:\Code\桌面时钟\dist\FlipClock.exe"
+-win32icon:"E:\Code\桌面时钟\assets\app.ico"
+-win32manifest:"E:\Code\桌面时钟\assets\app.manifest"
+-r:"C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8\mscorlib.dll"
+-r:"C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8\System.dll"
+-r:"C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8\System.Core.dll"
+-r:"C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8\System.Xml.dll"
+-r:"C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8\System.Data.dll"
+-r:"C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8\System.Drawing.dll"
+-r:"C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8\System.Windows.Forms.dll"
+-r:"C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8\System.Runtime.Serialization.dll"
+-r:"C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8\System.Xaml.dll"
+-r:"C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8\WindowsBase.dll"
+-r:"C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8\PresentationCore.dll"
+-r:"C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8\PresentationFramework.dll"
+"E:\Code\桌面时钟\src\App.cs"
+"E:\Code\桌面时钟\src\ClockWindow.cs"
+"E:\Code\桌面时钟\src\Core.cs"
+"E:\Code\桌面时钟\src\FlipCard.cs"
+"E:\Code\桌面时钟\src\SettingsWindow.cs"
+"E:\Code\桌面时钟\src\ToolbarKit.cs"
