@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm --version)",
+      "PowerShell($PSVersionTable.PSVersion.ToString\\(\\); Get-CimInstance Win32_OperatingSystem | Select-Object Caption, Version | Format-List)",
+      "Read(//c/Windows/Microsoft.NET/Framework64/v4.0.30319/**)"
+    ],
+    "additionalDirectories": [
+      "E:\\Code\\����ʱ��"
+    ]
+  }
+}
