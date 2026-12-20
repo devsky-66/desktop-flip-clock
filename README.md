@@ -2,8 +2,6 @@
 
 Windows 桌面翻页时钟，WPF / .NET Framework。常驻桌面、托盘图标控制，数字翻页动画、主题与配色可调。
 
-![FlipClock 截图](dist/shot.png)
-
 ## 下载使用
 
 到 [Releases](https://github.com/devsky-66/desktop-flip-clock/releases) 下载 `FlipClock.exe`，双击即可运行，无需安装。需要 Windows 自带的 .NET Framework（4.7.2 / 4.8）。
