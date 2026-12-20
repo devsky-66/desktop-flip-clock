@@ -1,30 +1,29 @@
-# 桌面翻页时钟
+# 桌面翻页时钟 FlipClock
 
-## 启动项目
+Windows 桌面翻页时钟，WPF / .NET Framework。常驻桌面、托盘图标控制，数字翻页动画、主题与配色可调。
 
-在 Windows 中打开项目的 dist 文件夹，双击 [FlipClock.exe](dist/FlipClock.exe)。也可以在项目根目录打开 PowerShell，运行：
+![FlipClock 截图](dist/shot.png)
 
-    .\dist\FlipClock.exe
+## 下载使用
 
-如果时钟窗口被隐藏，打开任务栏右下角的通知区域，右键点击时钟图标，选择「显示 / 隐藏」。图标可能在「显示隐藏的图标」按钮里。
+到 [Releases](https://github.com/devsky-66/desktop-flip-clock/releases) 下载 `FlipClock.exe`，双击即可运行，无需安装。需要 Windows 自带的 .NET Framework（4.7.2 / 4.8）。
 
-## 从源码启动和生成 EXE
+也可以直接用仓库里现成的程序：打开 `dist` 文件夹双击 `FlipClock.exe`，或在项目根目录 PowerShell 运行：
 
-这是 Windows WPF 项目。应用入口在 [src/App.cs](src/App.cs) 的 App.Main()。要运行修改后的源码，先用项目自带的 PowerShell 脚本编译，再启动生成的程序。
+```powershell
+.\dist\FlipClock.exe
+```
 
-1. 如果时钟已经运行，从 Windows 通知区域右键点击时钟图标并选择「退出」，以便脚本覆盖旧的 EXE。
-2. 打开 PowerShell，进入项目目录并执行构建。
+如果时钟窗口被隐藏，打开任务栏右下角通知区域，右键时钟图标选择「显示 / 隐藏」。图标可能在「显示隐藏的图标」按钮里。
 
-       Set-Location 'E:\Code\桌面时钟'
-       .\build\build.ps1
+## 功能
 
-3. 构建完成后，运行刚生成的程序。
-
-       .\dist\FlipClock.exe
-
-只需要生成 EXE 时，执行到第 2 步即可。输出文件是 [dist/FlipClock.exe](dist/FlipClock.exe)，可以直接复制给其他有兼容 .NET Framework 的 Windows 用户。脚本会把应用图标和清单嵌入 EXE。项目依赖系统上的 .NET Framework，构建产物不包含安装器或运行时。
-
-脚本优先使用本机的 .NET Framework 4.8 或 4.7.2 引用程序集。若报错「找不到 .NET Framework 引用程序集目录」或「找不到引用程序集」，请检查是否安装了 .NET Framework 4.8 Developer Pack。
+- 翻页动画（时长可调，设为 0 直接切换）
+- 12 / 24 小时制、显示秒、主题切换，钟面下方工具条可快速切换
+- 数字颜色、卡片颜色、卡片尺寸与圆角、透明度可调
+- 滚轮缩放 40%～350%，左键拖动移动
+- 置顶、开机自启、锁定位置
+- 设置自动保存到 `%AppData%\FlipClock\settings.json`
 
 ## 功能在哪里
 
@@ -42,4 +41,17 @@
 | 找回移到屏幕边缘的时钟 | 右键钟面 →「重置大小与位置」，会恢复 100% 缩放并重新摆放窗口 |
 | 隐藏时钟或完全退出 | 右键通知区域的时钟图标 →「显示 / 隐藏」或「退出」 |
 
-设置会自动保存到 %AppData%\FlipClock\settings.json。设置窗口右上角的 × 只关闭设置，时钟会继续运行。
+设置窗口右上角的 × 只关闭设置，时钟会继续运行。
+
+## 从源码构建
+
+应用入口在 `src/App.cs` 的 `App.Main()`。修改源码后，先退出正在运行的时钟（通知区域右键图标 →「退出」，以便脚本覆盖旧 EXE），再在项目根目录 PowerShell 执行：
+
+```powershell
+.\build\build.ps1
+.\dist\FlipClock.exe
+```
+
+只需要生成 EXE 时执行第一条即可。输出的 `dist\FlipClock.exe` 可直接复制给其他有兼容 .NET Framework 的 Windows 用户，脚本会把应用图标和清单嵌入 EXE；构建产物不包含安装器或运行时。
+
+脚本优先使用本机的 .NET Framework 4.8 或 4.7.2 引用程序集。若报错「找不到 .NET Framework 引用程序集目录」或「找不到引用程序集」，请检查是否安装了 .NET Framework 4.8 Developer Pack。
