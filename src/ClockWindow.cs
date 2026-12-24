@@ -43,7 +43,8 @@ namespace FlipClockApp
             AllowsTransparency = true;
             Background = Brushes.Transparent;
             Topmost = s.Topmost;
-            ShowInTaskbar = true;
+            // 桌面常驻小部件：不占任务栏，只留右下角托盘图标
+            ShowInTaskbar = false;
             SizeToContent = SizeToContent.WidthAndHeight;
             WindowStartupLocation = WindowStartupLocation.Manual;
             TextOptions.SetTextFormattingMode(this, TextFormattingMode.Display);

@@ -6,6 +6,7 @@ using System.Reflection;
 using System.Threading;
 using System.Windows;
 using System.Windows.Forms;
+using System.Windows.Interop;
 using System.Windows.Media;
 using Microsoft.Win32;
 
@@ -31,6 +32,22 @@ namespace FlipClockApp
         static System.Windows.Forms.NotifyIcon tray;
         static SettingsWindow settingsWin;
         static Mutex mutex;
+
+        // Explorer 重启 / 开机时托盘还没就绪，图标注册会静默丢失；
+        // 监听 TaskbarCreated，托盘重建后把图标重新挂上去
+        [System.Runtime.InteropServices.DllImport("user32.dll", CharSet = System.Runtime.InteropServices.CharSet.Auto)]
+        static extern int RegisterWindowMessage(string msg);
+        static readonly int WM_TASKBARCREATED = RegisterWindowMessage("TaskbarCreated");
+
+        static IntPtr WndProc(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
+        {
+            if (msg == WM_TASKBARCREATED && tray != null)
+            {
+                tray.Visible = false;
+                tray.Visible = true;
+            }
+            return IntPtr.Zero;
+        }
 
         [STAThread]
         public static void Main()
@@ -62,6 +79,8 @@ namespace FlipClockApp
                 S = Store.Load();
                 Clock = new ClockWindow(S);
                 Clock.Show();
+                var src = HwndSource.FromHwnd(new WindowInteropHelper(Clock).Handle);
+                if (src != null) src.AddHook(WndProc);
                 BuildTray();
                 if (S.StartHidden) Clock.Hide();
             };
@@ -105,7 +124,7 @@ namespace FlipClockApp
 
         static void BuildTray()
         {
-            tray = new System.Windows.Forms.NotifyIcon { Text = Title, Icon = LoadIcon(), Visible = true };
+            tray = new System.Windows.Forms.NotifyIcon { Text = Title, Icon = LoadIcon() };
             var cm = new ContextMenuStrip();
             var show = new ToolStripMenuItem("显示 / 隐藏");
             show.Click += (a, b) =>
@@ -133,10 +152,12 @@ namespace FlipClockApp
             cm.Items.Add(exit);
             tray.ContextMenuStrip = cm;
             tray.DoubleClick += (a, b) => OpenSettings();
+            tray.Visible = true;
         }
 
         static Drawing.Icon LoadIcon()
         {
+            // 1) 构建脚本用 /resource: 把 app.ico 嵌成清单资源时走这里
             try
             {
                 var asm = Assembly.GetExecutingAssembly();
@@ -145,8 +166,21 @@ namespace FlipClockApp
                     if (n.EndsWith(".ico", StringComparison.OrdinalIgnoreCase))
                     {
                         using (var s = asm.GetManifestResourceStream(n))
-                            if (s != null) return new Drawing.Icon(s);
+                            if (s != null) return (Drawing.Icon)new Drawing.Icon(s).Clone();
                     }
+                }
+            }
+            catch { }
+            // 2) 兜底：/win32icon: 嵌进 EXE 的图标直接提取。
+            //    旧版只有这条路却没写，LoadIcon 永远落到系统默认图标，
+            //    托盘里就算有图标也认不出来是翻页时钟。
+            try
+            {
+                var exe = Assembly.GetExecutingAssembly().Location;
+                if (!string.IsNullOrEmpty(exe))
+                {
+                    var ico = Drawing.Icon.ExtractAssociatedIcon(exe);
+                    if (ico != null) return (Drawing.Icon)ico.Clone();
                 }
             }
             catch { }
