@@ -50,6 +50,8 @@ $cargs = @(
 )
 if (Test-Path $icon) {
     $cargs += "/win32icon:$icon"
+    # 同时嵌成清单资源，App.LoadIcon() 靠它给托盘图标取图
+    $cargs += "/resource:$icon,app.ico"
     $cargs += "/win32manifest:" + (Join-Path $Assets "app.manifest")
 }
 $cargs += ($refs | ForEach-Object { "/r:$_" })

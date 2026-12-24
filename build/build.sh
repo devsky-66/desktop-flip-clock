@@ -27,6 +27,8 @@ OUT_EXE_WIN="$(cygpath -w "$OUT/FlipClock.exe")"
   printf '%s\r\n' "-out:\"$OUT_EXE_WIN\""
   if [ -f "$ASSETS/app.ico" ]; then
     printf '%s\r\n' "-win32icon:\"$(cygpath -w "$ASSETS/app.ico")\""
+    # 同时嵌成清单资源，App.LoadIcon() 靠它给托盘图标取图
+    printf '%s\r\n' "-resource:\"$(cygpath -w "$ASSETS/app.ico")\",app.ico"
   fi
   if [ -f "$ASSETS/app.manifest" ]; then
     printf '%s\r\n' "-win32manifest:\"$(cygpath -w "$ASSETS/app.manifest")\""
